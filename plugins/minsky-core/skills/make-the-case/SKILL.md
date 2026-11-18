@@ -45,7 +45,10 @@ loss is accepted. Row 9 is never skipped. Every row carries a receipt or `no rec
     open-source precedent against it. Quote path:line for every claim; mark read or inferred. Tag
     every finding SHAPE (the pick must be redrawn) or RULE (a guard or case inside the same
     shape), and SETTLED BY READING or NEEDS A RUN; for a run, name the gated test that would
-    prove it and the number that would decide it. If you cannot break it, say what you tried.
+    prove it and the number that would decide it. A finding traced through our own code at
+    path:line is SETTLED BY READING; its test is a GUARD for the build, never a NEEDS A RUN.
+    NEEDS A RUN is only for what reading cannot settle: a vendor's behaviour, a timing, whether
+    two features compose. If you cannot break it, say what you tried.
     Edit nothing.
 
 ## The pictures
@@ -76,7 +79,10 @@ colour. The repo's lint renders every block with `d2 -` and fails one that does 
    finding that breaks the pick changes the pick, never the case's wording.
    A HIGH or MEDIUM finding tagged NEEDS A RUN is never folded by reasoning: its gated experiment
    (row 10) runs first, in the next wave, and its numbers keep or change the pick. The refuter
-   finds; the run settles.
+   finds; the run settles. A run before the pick is paid only when its result could change the
+   pick and reading cannot settle it. A finding the refuter traced through our own code is
+   settled by reading: fold it now, and its test becomes the build's first red test (a guarding
+   run), never a pre-pick experiment (a deciding run).
    A changed pick is refuted again, briefed with the findings it answers, before any build.
    Each finding is tagged SHAPE or RULE. SHAPE breaks the pick's shape: its tables, its homes,
    its boundaries, or what a person sees, so the pick must be redrawn. RULE adds or fixes a
@@ -105,3 +111,5 @@ Every entry says what a case missed and what the skill now does about it. This l
 | 2026-10-01 | apm #298: rows 2 and 3 asked for "coherence" and "numbers" with no yardstick, so each case invented its own, and two elegance experiments each copied the same six metrics | Rows 2 and 3 score the handbook's counted definition (D1 to D6, A1 to A3, U1 to U5); a foundation block runs an experiment with pass marks fixed before design code |
 | 2026-10-01 | apm #307: the case picked a fading highlight that no benchmark product ships; row 7 was scored but never blocked the pick, so six refutation rounds hardened a design the founder then dropped on asking "premium or regression?" | A pick that no product in row 7 ships says so in the core idea, before the table, and the founder sees that fork first; row 7 is read before rows 9 and 10 are paid for |
 | 2026-10-07 | apm, five tracks measured: ten of eleven reads stopped changing shape by round 4 (most by 2 or 3), yet ran up to 9 rounds, each later round adding rules a test or a run would have found; the read that ran zero rounds and one gated experiment (189-sort) reached a buildable pick fastest. One exception: 319-grammar's round 8 broke the shape after four quiet rounds | Founder's word: findings are tagged SHAPE or RULE; stop after the first round with no SHAPE finding, RULE findings become build tests, open mechanisms go to a run, a fourth round needs the founder's yes (step 4) |
+| 2026-10-14 | apm #327 lists (prior-art `327-li.md`): round 2 broke the flat-list pick by a trace through apm's own code (Naveen drags bullet A with its sub-point below bullet B while a colleague adds a sub-point under B; `diffDocs` sends position-only moves and `applyOps` places the insert by index, so the colleague's line lands silently under A). The refuter wrote "settled by reading, needs one run to gate it", and the main thread queued a pre-pick experiment to re-prove what the code already showed; the founder stopped it ("experiments which give diminishing returns for tokens") | Deciding runs and guarding runs are separated: a run before the pick only when its result could change the pick and reading cannot settle it; a finding traced through our own code is folded at once and its test is the build's first red test (step 4, the refutation brief) |
+| 2026-11-18 | apm #348 Following (prior-art `348-following.md` s7): rounds 2 and 3 each found a SHAPE flaw in the SAME three places, the second time in the main thread's own patches to the first; every finding came from one idea (a typed name is a thing several people share), and patching it twice cost two rounds before the third answer removed it and round 4 passed | When a round finds a SHAPE flaw in the patch for the previous round's SHAPE flaw, in the same place, stop patching: name the one idea every finding shares and remove it, then let the next round read only that. A patch on a patch is the sign the shape is wrong, not its details |
