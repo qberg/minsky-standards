@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Stop hook: remind to run /wrap when code changed since the last ceremony.
+# A reminder to the person, never a block: a block re-read the whole session in every pane to say it (apm 2026-12-05).
 # Quiet unless BOTH hold: stamp older than 3h AND a code file modified after it.
 set -euo pipefail
 
@@ -34,5 +35,6 @@ changed=$(find $scan_dirs \
   -newer "$stamp" -print -quit)
 [ -z "$changed" ] && exit 0
 
-jq -n --arg r "Code changed since the last /wrap ($(( age / 3600 ))h ago). Run the wrap skill (closing ceremony: NOTES.md, debts, gotchas, ADRs, handback), or if nothing needs recording refresh the stamp: date +%s > \"\$(git rev-parse --git-dir)/wrap-stamp\"" \
-  '{decision:"block",reason:$r}'
+date +%s > "$stamp"
+jq -n --arg r "Code changed since the last /wrap ($(( age / 3600 ))h ago). Run the wrap skill when this session closes (NOTES.md, debts, gotchas, ADRs, handback)." \
+  '{systemMessage:$r}'
